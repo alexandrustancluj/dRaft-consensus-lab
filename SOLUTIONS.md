@@ -1,14 +1,4 @@
-# Instructor Grading Rubric & Solution Key
-
-## Grading Rubric (100 Points Total)
-
-| Component | Criteria | Points |
-| :--- | :--- | :---: |
-| **Lab Execution & Observations** | Student demonstrates Use Cases 1–4 (screenshots/logs showing election, partition safety, and snapshot installation). | **20 pts** |
-| **Exercise 1: Quorum Math** | Correctly identifies failure threshold ($F=2$) and explains majority quorum overlap + cost efficiency of odd vs. even cluster sizes. | **20 pts** |
-| **Exercise 2: Split Votes** | Demonstrates livelock/repeated term increments under deterministic timeouts and explains symmetry breaking via randomization. | **20 pts** |
-| **Exercise 3: Linearizable Reads** | Implements `GET /client/get/<key>`, identifies stale-read risk on partitioned leaders, and explains ReadIndex / Leader Leases. | **20 pts** |
-| **Exercise 4: Disk Persistence** | Implements atomic JSON persistence (`write` + `os.replace`) and explains double-voting safety violation within the same term. | **20 pts** |
+# Exercises solutions
 
 ---
 
