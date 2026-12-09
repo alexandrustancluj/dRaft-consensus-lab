@@ -110,7 +110,3 @@ Each node exposes its dashboard on a dedicated host port:
 **Task:** Currently, `current_term`, `voted_for`, and `log` are stored in Python memory. If a container is restarted via `docker restart`, it loses its state and relies on the leader to replay the entire log.
 1. Modify `RaftNode` to persist `current_term`, `voted_for`, `log`, `last_included_index`, and `last_included_term` to disk (`/tmp/raft_state.json`) whenever they change, and reload them in `__init__`.
 2. Explain what specific safety violation could occur in a real deployment if a node forgot `voted_for` after a crash and rebooted within the same term.
-
----
-
-*Instructors: See `INSTRUCTOR_SOLUTIONS.md` for the grading rubric and complete solution key.*
