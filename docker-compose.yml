@@ -63,4 +63,5 @@ services:
 
 networks:
   raft_net:
+    name: raft_net
     driver: bridge
