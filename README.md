@@ -4,7 +4,7 @@ A **Raft consensus algorithm** implemented in Python, Flask, and Docker Compose.
 
 ---
 
-## 1. How Raft Works
+## 1. How Raft works
 
 Consensus allows a cluster of machines to work together as a coherent group that can survive the failures of some of its members. Raft achieves consensus by decomposing the problem into three sub-problems:
 
