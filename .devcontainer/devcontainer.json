@@ -29,7 +29,8 @@
       "onAutoForward": "notify"
     }
   },
-  "postStartCommand": "docker compose up --build -d",
+  "postCreateCommand": "pip install --user -r requirements.txt && docker compose up --build -d",
+  "postStartCommand": "docker compose up -d",
   "customizations": {
     "vscode": {
       "extensions": [
