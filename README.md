@@ -16,13 +16,13 @@ At any given time, every node is in one of three states:
 
 Time in Raft is divided into **Terms** (monotonically increasing integers). Terms act as a logical clock, allowing nodes to detect stale information (e.g., an old leader returning from a network partition).
 
-### B. Leader eelection
+### B. Leader election
 * Followers expect periodic heartbeats (`AppendEntries` RPCs with empty logs) from the Leader.
 * If a Follower receives no communication over a randomized **Election Timeout** (`2.0s – 3.5s` in this lab), it assumes there is no viable leader, increments `current_term`, transitions to **Candidate**, votes for itself, and sends `RequestVote` RPCs to all peers.
 * A Candidate wins the election if it receives votes from a **quorum** (majority: $\lfloor N/2 \rfloor + 1 = 3$ out of 5 nodes).
 * **Log Completeness Rule:** Voters reject `RequestVote` RPCs if the candidate's log is less up-to-date than their own (compared first by `last_log_term`, then by `last_log_index`).
 
-### C. Log replication & ssafety
+### C. Log replication & safety
 1. A client sends a command (`Key = Value`) to the **Leader**.
 2. The Leader appends the entry to its local log with its `current_term` and next `index` (**Yellow / Appended**).
 3. On the next heartbeat cycle, the Leader sends `AppendEntries` RPCs to all Followers.
