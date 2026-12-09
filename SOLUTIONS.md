@@ -1,7 +1,3 @@
-# Exercises solutions
-
----
-
 ## Exercise Solutions
 
 ### Exercise 1: Quorum Failure Threshold
