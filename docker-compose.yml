@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  node1:
+    build: .
+    container_name: raft_node1
+    hostname: node1
+    environment:
+      - NODE_ID=node1
+      - PEERS=node2,node3,node4,node5
+    ports:
+      - "5001:5000"
+    networks:
+      - raft_net
+
+  node2:
+    build: .
+    container_name: raft_node2
+    hostname: node2
+    environment:
+      - NODE_ID=node2
+      - PEERS=node1,node3,node4,node5
+    ports:
+      - "5002:5000"
+    networks:
+      - raft_net
+
+  node3:
+    build: .
+    container_name: raft_node3
+    hostname: node3
+    environment:
+      - NODE_ID=node3
+      - PEERS=node1,node2,node4,node5
+    ports:
+      - "5003:5000"
+    networks:
+      - raft_net
+
+  node4:
+    build: .
+    container_name: raft_node4
+    hostname: node4
+    environment:
+      - NODE_ID=node4
+      - PEERS=node1,node2,node3,node5
+    ports:
+      - "5004:5000"
+    networks:
+      - raft_net
+
+  node5:
+    build: .
+    container_name: raft_node5
+    hostname: node5
+    environment:
+      - NODE_ID=node5
+      - PEERS=node1,node2,node3,node4
+    ports:
+      - "5005:5000"
+    networks:
+      - raft_net
+
+networks:
+  raft_net:
+    driver: bridge
