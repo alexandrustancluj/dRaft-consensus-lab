@@ -8,7 +8,7 @@ A **Raft consensus algorithm** implemented in Python, Flask, and Docker Compose.
 
 Consensus allows a cluster of machines to work together as a coherent group that can survive the failures of some of its members. Raft achieves consensus by decomposing the problem into three sub-problems:
 
-### A. Server States & Terms
+### A. Server states & terms
 At any given time, every node is in one of three states:
 1. **Follower:** Passive; responds to RPCs from Leaders and Candidates.
 2. **Candidate:** Actively campaigning to become the new Leader after an election timeout expires.
@@ -16,33 +16,33 @@ At any given time, every node is in one of three states:
 
 Time in Raft is divided into **Terms** (monotonically increasing integers). Terms act as a logical clock, allowing nodes to detect stale information (e.g., an old leader returning from a network partition).
 
-### B. Leader Election
+### B. Leader eelection
 * Followers expect periodic heartbeats (`AppendEntries` RPCs with empty logs) from the Leader.
 * If a Follower receives no communication over a randomized **Election Timeout** (`2.0s – 3.5s` in this lab), it assumes there is no viable leader, increments `current_term`, transitions to **Candidate**, votes for itself, and sends `RequestVote` RPCs to all peers.
 * A Candidate wins the election if it receives votes from a **quorum** (majority: $\lfloor N/2 \rfloor + 1 = 3$ out of 5 nodes).
 * **Log Completeness Rule:** Voters reject `RequestVote` RPCs if the candidate's log is less up-to-date than their own (compared first by `last_log_term`, then by `last_log_index`).
 
-### C. Log Replication & Safety
+### C. Log replication & ssafety
 1. A client sends a command (`Key = Value`) to the **Leader**.
 2. The Leader appends the entry to its local log with its `current_term` and next `index` (**Yellow / Appended**).
 3. On the next heartbeat cycle, the Leader sends `AppendEntries` RPCs to all Followers.
 4. Once a **majority** of nodes have written the entry to their logs, the Leader advances its `commit_index` and applies the entry to its key-value state machine (**Green / Committed**).
 5. The Leader notifies Followers of the updated `commit_index` in subsequent heartbeats so they commit and apply the entry too.
 
-### D. Log Compaction & Snapshotting
+### D. Log compaction & snapshotting
 * In long-running systems, logs grow indefinitely. Raft solves this via **Snapshotting**: committed entries up to `commit_index` are collapsed into a state machine snapshot (`last_included_index`, `last_included_term`, and the key-value dictionary), and the prefix of the log is discarded (**Purple / Compacted**).
 * If a Follower lags so far behind that the Leader has already discarded the entries it needs, the Leader sends an `InstallSnapshot` RPC instead of `AppendEntries`.
 
 ---
 
-## 2. Quick Start
+## 2. Quick start
 
-### Start the 5-Node Cluster
+### Start the 5-Node cluster
 ```bash
 docker compose up --build -d
 ```
 
-### Open the Web Dashboards
+### Open the web dashboards
 Each node exposes its dashboard on a dedicated host port:
 * **Node 1:** [http://localhost:5001](http://localhost:5001)
 * **Node 2:** [http://localhost:5002](http://localhost:5002)
