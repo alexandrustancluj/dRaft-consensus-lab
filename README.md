@@ -1,10 +1,10 @@
-# Distributed Systems Lab: Raft Consensus Algorithm
+# Raft consensus algorithm
 
-This repository contains a complete, interactive **Raft Consensus Algorithm Lab** implemented in Python, Flask, and Docker Compose. It runs a 5-node cluster where every container exposes a real-time web dashboard visualizing leader elections, terms, color-coded log entries, log compaction (snapshotting), and interactive chaos/network-partition controls.
+A **Raft consensus algorithm** implemented in Python, Flask, and Docker Compose. It runs a 5-node cluster where every container exposes a real-time web dashboard visualizing leader elections, terms, color-coded log entries, log compaction (snapshotting), and interactive chaos/network-partition controls.
 
 ---
 
-## 1. How Raft Works (Student Guide)
+## 1. How Raft Works
 
 Consensus allows a cluster of machines to work together as a coherent group that can survive the failures of some of its members. Raft achieves consensus by decomposing the problem into three sub-problems:
 
@@ -54,7 +54,7 @@ Each node exposes its dashboard on a dedicated host port:
 
 ---
 
-## 3. Lab Use Cases & Walkthroughs
+## 3. Lab use cases
 
 ### Use Case 1: Initial Leader Election & Log Replication
 1. Open [http://localhost:5001](http://localhost:5001). Within ~3 seconds, one node becomes `LEADER` (green top border) in `Term 1`.
@@ -89,7 +89,7 @@ Each node exposes its dashboard on a dedicated host port:
 
 ---
 
-## 4. Student Exercises
+## 4. Exercises
 
 ### Exercise 1: Quorum Failure Threshold
 **Task:** Pause/stop nodes one by one until the cluster can no longer elect a leader or commit writes.
